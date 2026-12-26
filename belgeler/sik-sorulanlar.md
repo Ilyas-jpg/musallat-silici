@@ -44,7 +44,7 @@ Windows 8, 8.1, 10 ve 11'de kurulum gerektirmeden; 32 ve 64 bit. Windows 7'de .N
 
 ## Antivirüsüm bu programı virüs sanıyor
 
-1.1 sürümünde bazıları böyle diyordu: program, aradığı virüsün adlarını içinde düz yazı olarak taşıdığı için onu virüsün kendisi sanıyorlardı. 1.2'de düzeldi; yayınlandığı gün [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) suçlamadı. Eski sürüm sizdeyse [yenisini indirin](https://github.com/Ilyas-jpg/musallat-silici/releases/latest).
+1.1 sürümünde bazıları böyle diyordu: program, aradığı virüsün adlarını içinde düz yazı olarak taşıdığı için onu virüsün kendisi sanıyorlardı. 1.2'de düzeldi; 1.3'ü de yayınlandığı gün [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/73634162e24d7439269dc8700513defbad6e3ceff5be53f6d3f9ac2ac3378a3b) suçlamadı. Eski sürüm sizdeyse [yenisini indirin](https://github.com/Ilyas-jpg/musallat-silici/releases/latest).
 
 Antivirüsler kurallarını her gün değiştirir, bu yüzden ileride yine uyaran çıkabilir. O zaman dosyanın özetini yukarıdaki yöntemle doğrulayın; tutuyorsa antivirüsünüze yanlış alarm bildirimi gönderebilir ve [bize de haber verebilirsiniz](https://github.com/Ilyas-jpg/musallat-silici/issues/new/choose).
 
@@ -64,6 +64,10 @@ Bu durumlarda önce yetkin bir siber güvenlik uzmanına ya da veri kurtarma lab
 ## Masum bir dosyamı siler mi?
 
 Hiçbir şey onayınız olmadan değişmez ve virüs dosyaları silinmez, karantinaya alınır. **Yapılanı Geri Al** sayfasından tek düğmeyle geri dönebilirsiniz. Tek istisna, antivirüsünüzün o anda kilitlediği virüs dosyasıdır: içi okunamadığı için yedeği alınamaz ve doğrudan silinir. Bu dosyalar listede ayrıca belirtilir.
+
+## Dosyama zarar gelirse sorumluluk kimde?
+
+Tamamen kullanıcıda. Program veri kaybı ihtimaline karşı defalarca sınandı, yine de hiçbir garanti verilmez. Veri kaybı dahil, kullanımından doğabilecek zararlardan programı hazırlayan, yayımlayan ve katkıda bulunanlar sorumlu tutulamaz. Programı çalıştıran bunu kabul etmiş sayılır. Kaybını göze alamayacağınız dosyaların tek kopyası o bellekteyse önce [bir uzmana danışın](#ne-zaman-bir-uzmana-gitmeliyim).
 
 ## Bilgilerimi bir yere gönderiyor mu?
 

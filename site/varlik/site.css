@@ -235,8 +235,12 @@ ul {
   font-size: 20px;
   line-height: 1.5;
 }
-.acilis-ozet a {
+.acilis-ozet a,
+.acilis-bilgi a {
   color: #fff;
+}
+#sorumluluk {
+  scroll-margin-top: 32px;
 }
 .acilis-bilgi {
   margin-top: -2px;

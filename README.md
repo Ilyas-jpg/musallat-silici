@@ -20,6 +20,8 @@ Bu, Claude ile yapılmış **basit ve ücretsiz bir programdır**; profesyonel b
 
 Önceliğiniz her zaman güncel, **profesyonel bir antivirüs programı** ve gerektiğinde **yetkin bir siber güvenlik uzmanı** olmalı. Özellikle iş yeri ya da okul ağına yayılmış bir virüste, fidye notu gördüğünüzde ve tek kopyası o bellekte duran, kaybını göze alamayacağınız dosyalarda önce bir uzmana danışın.
 
+**Sorumluluk tamamen kullanıcıya aittir.** Program veri kaybı ihtimaline karşı defalarca sınandı, yine de hiçbir garanti verilmez. Veri kaybı dahil, kullanımından doğabilecek zararlardan programı hazırlayan, yayımlayan ve katkıda bulunanlar sorumlu tutulamaz. Programı çalıştıran bunu kabul etmiş sayılır.
+
 Eksiği ve hatası olabilir. **Düzeltmelere, önerilere ve yeni isteklere açığız:** [buradan yazmanız](https://github.com/Ilyas-jpg/musallat-silici/issues/new/choose) yeterli, kod bilmeniz gerekmez. GitHub hesabınız yoksa [ilyassaltay.com](https://ilyassaltay.com) üzerinden de ulaşabilirsiniz.
 
 ## Neler Yapar
@@ -55,7 +57,7 @@ Virüs yok ama klasörler boş görünüyorsa *Gizlenenleri Göster*, dosya orad
 | 36 zor durum | Temizlik sürerken çekilen, yazmaya kapalı, antivirüsün kilitlediği, çok uzun adlı… 36'sı da geçti |
 | Gerçek Windows diskleri | FAT16, FAT32, exFAT ve NTFS diskler Windows'a biçimletilip silindi, işin ortasında çekildi, yerine yanlış bellek takıldı; üç ayrı Windows'ta doğru davrandı |
 | Gerçek arızalı bir flaş | Daha önce elle kurtarılmış 567 belgenin tamamı bulundu; "sağlam" denen 577 belgenin hepsi başka programlarla da açıldı |
-| Öteki antivirüsler | 1.2 sürümünü [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) suçlamadı |
+| Öteki antivirüsler | 1.3 sürümünü [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/73634162e24d7439269dc8700513defbad6e3ceff5be53f6d3f9ac2ac3378a3b) suçlamadı |
 | Yanlış suçlama | Dört ayrı bilgisayarın disklerinde 6,7 milyon dosyaya bakıldı, hiçbir masum dosya suçlanmadı |
 
 Denemeler virüsün kendisiyle değil, yaptıklarını taklit eden zararsız dosyalarla yapıldı. Nasıl sınandığı ve **neyin denenmediği** [Sınama](belgeler/sinama.md) sayfasında.
@@ -84,4 +86,4 @@ Program `cikti\MusallatSilici.exe` olarak çıkar. Katkı için [KATKI.md](KATKI
 
 Araştırması, kodu ve belgeleri [Claude](https://claude.com) (Anthropic) ile hazırlandı. Yayına alan: [İlyas Saltay](https://ilyassaltay.com).
 
-[GPL-3.0](LICENSE) ile lisanslanmış özgür yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsiniz; değiştirip dağıtırsanız kaynağını da aynı lisansla açmanız gerekir. Program hiçbir garanti verilmeden, olduğu gibi sunulur. Gömülü yazı tipinin lisansı [UCUNCU-TARAF.md](UCUNCU-TARAF.md) dosyasında.
+[GPL-3.0](LICENSE) ile lisanslanmış özgür yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsiniz; değiştirip dağıtırsanız kaynağını da aynı lisansla açmanız gerekir. Program hiçbir garanti verilmeden, olduğu gibi sunulur; kullanım sorumluluğu kullanıcıya aittir. Gömülü yazı tipinin lisansı [UCUNCU-TARAF.md](UCUNCU-TARAF.md) dosyasında.

@@ -23,6 +23,8 @@ It does not install anything, does not connect to the internet and collects no d
 
 This is a **simple, free program made with Claude**, not a professional security product. Give priority to an up-to-date professional antivirus and, when it matters, to a qualified security specialist: especially for infections spread across a workplace network, ransom notes, or files whose only copy is on that drive.
 
+**Use it at your own risk.** The program has been tested extensively against data loss, but it comes without any warranty. You alone are responsible for using it; those who made, published or contributed to it cannot be held liable for any damage, data loss included. By running the program you accept this.
+
 Corrections, suggestions and feature requests are welcome: [open an issue](https://github.com/Ilyas-jpg/musallat-silici/issues/new/choose). English is fine.
 
 ## False Positives and Verification
@@ -33,7 +35,7 @@ The executable is not code signed, so SmartScreen warns on first run. Released f
 gh attestation verify .\MusallatSilici.exe --repo Ilyas-jpg/musallat-silici
 ```
 
-On the day of its release, version 1.2 was flagged by [none of the 70 engines on VirusTotal](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1). Version 1.1 was flagged by 13 of 69, because it carried the names it searches for as plain text.
+On the day of its release, version 1.3 was flagged by [none of the 70 engines on VirusTotal](https://www.virustotal.com/gui/file/73634162e24d7439269dc8700513defbad6e3ceff5be53f6d3f9ac2ac3378a3b). Version 1.1 was flagged by 13 of 69, because it carried the names it searches for as plain text.
 
 If you work for an antivirus vendor: the repository contains no malware samples. Files under `test/taklit` are harmless stand-ins that only carry the author stamp the worm leaves in its version information.
 

@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 1.3 (27 Aralık 2026)
+
+- Programın ilk ekranına, sayfaya ve belgelere kullanım sorumluluğu bildirimi eklendi: program veri kaybına karşı sınandı, yine de kullanımından doğan sorumluluk tamamen kullanıcıya aittir.
+- [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/73634162e24d7439269dc8700513defbad6e3ceff5be53f6d3f9ac2ac3378a3b) bu sürümü suçlamadı.
+
 ## 1.2 (26 Aralık 2026)
 
 - Öteki antivirüslerin yanlış alarmı giderildi. Program, aradığı virüsün adlarını ve izlerini içinde düz yazı olarak taşıdığı için 69 antivirüsten 13'ü onu virüsün kendisi sanıyordu. 1.2 sürümünü [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) suçlamadı.

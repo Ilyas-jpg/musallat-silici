@@ -2,6 +2,8 @@
 
 Program tek dosyadır, kurulmaz. `MusallatSilici.exe` dosyasını [indirip](https://github.com/Ilyas-jpg/musallat-silici/releases/latest) çift tıklamanız yeterli. Sol tarafta dört sayfa vardır; çoğu kişiye ilki yeter.
 
+Program veri kaybına karşı defalarca sınandı, yine de kullanımından doğan **sorumluluk tamamen size aittir**. Kaybını göze alamayacağınız dosyalarda önce [bir uzmana danışın](sik-sorulanlar.md#ne-zaman-bir-uzmana-gitmeliyim).
+
 ## Tarayıcı ya da Windows Uyarırsa
 
 Dosya yeni olduğu için tarayıcı daha indirirken durdurabilir. Chrome "Bu dosya çok indirilen bir dosya olmadığı için tehlikeli olabilir" derse indirilenler listesinde dosyaya, sonra **Şüpheli dosyayı indir**'e basın. Edge "yaygın olarak indirilen bir dosya değil" derse dosyanın yanındaki üç noktadan **Sakla**'yı, ardından **Daha fazla göster** altındaki **Yine de sakla**'yı seçin. Bunu yalnız dosyayı bu projenin sayfasından indirdiyseniz yapın.
