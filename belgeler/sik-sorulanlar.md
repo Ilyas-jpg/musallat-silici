@@ -12,6 +12,10 @@ MusaLLaT dosya şifrelemez. Belgeler yerinde durduğu hâlde açılmıyorsa Wind
 
 Programın dijital imzası yok. İmza sertifikası her yıl ücretli yenilenen bir belge; ücretsiz ve gelirsiz bir projede şimdilik yok. **Ek bilgi**, sonra **Yine de çalıştır** ile açılır. Kaynak kodunun tamamı açık; dosyanın bu koddan derlendiğini aşağıdaki gibi doğrulayabilirsiniz.
 
+## Tarayıcı neden "tehlikeli olabilir" diyor?
+
+Aynı nedenden: imzasız ve henüz az indirilmiş bir dosya. Chrome ve Edge bu uyarıyı dosyada bir şey bulduğu için değil, onu tanımadığı için verir. Yine de temkinli olmakta haklısınız; dosyayı yalnız bu projenin sayfasından indirin ve isterseniz aşağıdaki yöntemle doğrulayın. Tarayıcıda hangi düğmeye basılacağı [Kullanım Kılavuzu](kullanim.md#tarayıcı-ya-da-windows-uyarırsa) sayfasında.
+
 ## Dosyanın gerçek olduğunu nasıl anlarım?
 
 Yayınlanan dosya elle yüklenmez; GitHub'ın kendi makinesinde bu projenin kaynağından derlenir. Önce indirdiğiniz yere bakın: tek adres [projenin sürümler sayfası](https://github.com/Ilyas-jpg/musallat-silici/releases).

@@ -13,7 +13,7 @@ Hiçbir denemede gerçek virüs yoktur. Virüsün geri çözülmüş kodundan ne
 | 36 zor durum | Temizlik sürerken çekilen bellek, antivirüsün kilitlediği dosya, yetkisiz klasör, 260 harften uzun yol, ezilmeye çalışılan bağlantılı dosya, reklam engelleme listesi ve benzerleri. İki işlemci mimarisinde ve beş dil ayarında geçti |
 | Virüse benzeyen masum düzenler | Aynı motorla yapılmış oyunlar, hizmet sarmalayıcıları, teknisyen ve geliştirici flaşları, Mac'ten kalan dosyalar: hiçbiri suçlanmadı |
 | Dört gerçek Windows'un kendi diskleri | Toplam 6.759.742 dosya, yanlış suçlama yok |
-| Windows'un biçimlediği sanal diskler | FAT16, FAT32, exFAT, NTFS ve yeniden biçimlenmiş FAT32. Silinen dosyalar kurtarıldı; bilerek iç içe parçalanan bir ikisi gelmedi, onlara da "sağlam" denmedi. Temizliğin ortasında çekilen disk yeniden takılınca tamamlandı, geri alma aynı harfe takılan başka belleğe dokunmadı |
+| Windows'un biçimlediği sanal diskler | FAT16, FAT32, exFAT, NTFS ve yeniden biçimlenmiş FAT32. Silinen dosyalar kurtarıldı; bilerek iç içe parçalanan bir ikisi gelmedi, onlara da "sağlam" denmedi. 16.000 belgenin bir bölümü açılmışken çekilen disk yeniden takılınca tamamlandı, geri alma aynı harfe takılan başka belleğe dokunmadı |
 | Silinmiş dosyalar | NTFS, exFAT, FAT32 ve biçimlenmiş bellekte 36 dosyanın 36'sı birebir |
 | Kurtarmanın zor durumları | Üzerine yazılmış, arızalı sektörlü, çok parçalı, çöp kutusundan geçmiş, başka düzenle yeniden biçimlenmiş, işlem bitmeden çekilmiş |
 | Rastgele bozulmuş bellek | 600 bozmada çökme ya da takılma yok |

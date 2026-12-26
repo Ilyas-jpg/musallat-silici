@@ -2,9 +2,11 @@
 
 Program tek dosyadır, kurulmaz. `MusallatSilici.exe` dosyasını [indirip](https://github.com/Ilyas-jpg/musallat-silici/releases/latest) çift tıklamanız yeterli. Sol tarafta dört sayfa vardır; çoğu kişiye ilki yeter.
 
-## İlk Açılış
+## Tarayıcı ya da Windows Uyarırsa
 
-Programın dijital imzası olmadığı için Windows mavi bir pencereyle "Windows kişisel bilgisayarınızı korudu" diyebilir. **Ek bilgi** yazısına, ardından **Yine de çalıştır** düğmesine basın. İndirdiğiniz dosyanın gerçekten bu projeden çıktığını doğrulamak isterseniz yöntemi [Sık Sorulanlar](sik-sorulanlar.md#dosyanın-gerçek-olduğunu-nasıl-anlarım) sayfasında.
+Dosya yeni olduğu için tarayıcı daha indirirken durdurabilir. Chrome "Bu dosya çok indirilen bir dosya olmadığı için tehlikeli olabilir" derse indirilenler listesinde dosyaya, sonra **Şüpheli dosyayı indir**'e basın. Edge "yaygın olarak indirilen bir dosya değil" derse dosyanın yanındaki üç noktadan **Sakla**'yı, ardından **Daha fazla göster** altındaki **Yine de sakla**'yı seçin. Bunu yalnız dosyayı bu projenin sayfasından indirdiyseniz yapın.
+
+Programın dijital imzası olmadığı için Windows da mavi bir pencereyle "Windows kişisel bilgisayarınızı korudu" diyebilir. **Ek bilgi** yazısına, ardından **Yine de çalıştır** düğmesine basın. İndirdiğiniz dosyanın gerçekten bu projeden çıktığını doğrulamak isterseniz yöntemi [Sık Sorulanlar](sik-sorulanlar.md#dosyanın-gerçek-olduğunu-nasıl-anlarım) sayfasında.
 
 Yönetici hesabındaysanız Windows bir de izin sorar. "Evet" derseniz program bilgisayarın kendi ayarlarını da onarabilir. İzin veremiyorsanız sorun değil: flaş bellek yönetici izni olmadan da temizlenir.
 

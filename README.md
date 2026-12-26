@@ -45,7 +45,7 @@ Kurulmaz, internete bağlanmaz, hiçbir yere veri göndermez.
 
 Virüs yok ama klasörler boş görünüyorsa *Gizlenenleri Göster*, dosya orada da çıkmazsa *Silinenleri Kurtar* sayfasını kullanın. Silinmiş dosya arıyorsanız o belleğe yeni dosya atmayın. Ekran ekran anlatım [kullanım kılavuzunda](belgeler/kullanim.md).
 
-> **İlk açılışta Windows uyarı verirse:** Programın dijital imzası yok. "Windows kişisel bilgisayarınızı korudu" penceresinde **Ek bilgi**, sonra **Yine de çalıştır** deyin. Dosyanın gerçekten bu kaynaktan derlendiğini [nasıl doğrulayacağınız](belgeler/sik-sorulanlar.md#dosyanın-gerçek-olduğunu-nasıl-anlarım) ayrıca anlatıldı.
+> **Tarayıcı ya da Windows uyarı verirse:** Programın dijital imzası yok ve dosya henüz az indirildi. "Windows kişisel bilgisayarınızı korudu" penceresinde **Ek bilgi**, sonra **Yine de çalıştır** deyin; tarayıcıda ne yapılacağı [kılavuzda](belgeler/kullanim.md#tarayıcı-ya-da-windows-uyarırsa). Dosyanın gerçekten bu kaynaktan derlendiğini [nasıl doğrulayacağınız](belgeler/sik-sorulanlar.md#dosyanın-gerçek-olduğunu-nasıl-anlarım) ayrıca anlatıldı.
 
 ## Neler Denendi
 
