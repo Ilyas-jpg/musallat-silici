@@ -1,0 +1,7 @@
+# Sınama belgelerini üretmek için (gerçek Word, Excel, PDF ve fotoğraf dosyaları)
+python-docx>=1.1
+openpyxl>=3.1
+pillow>=10
+reportlab>=4
+# Üretilen NTFS imajının geçerli olduğunu programdan bağımsız doğrular
+dissect.ntfs>=3.9

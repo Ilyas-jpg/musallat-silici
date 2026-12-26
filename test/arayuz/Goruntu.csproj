@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pencereyi ekran dışında açıp gerçek düğmeleriyle süren sınama programı: cikti\goruntu.exe -->
+  <Import Project="..\..\kaynak\Arayuz.props" />
+  <PropertyGroup>
+    <AssemblyName>goruntu</AssemblyName>
+    <StartupObject>MusallatSilici.Goruntu</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Goruntu.cs" />
+  </ItemGroup>
+</Project>
