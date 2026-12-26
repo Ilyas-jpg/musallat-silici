@@ -44,7 +44,9 @@ Windows 8, 8.1, 10 ve 11'de kurulum gerektirmeden; 32 ve 64 bit. Windows 7'de .N
 
 ## Antivirüsüm bu programı virüs sanıyor
 
-Program virüs imzalarını aradığı ve diski doğrudan okuduğu için bazı antivirüsler temkinli davranabilir. İndirdiğiniz dosyanın özetini doğrulayın; tutuyorsa antivirüsünüze yanlış alarm bildirimi gönderebilir ve [bize de haber verebilirsiniz](https://github.com/Ilyas-jpg/musallat-silici/issues/new/choose).
+1.1 sürümünde bazıları böyle diyordu: program, aradığı virüsün adlarını içinde düz yazı olarak taşıdığı için onu virüsün kendisi sanıyorlardı. 1.2'de düzeldi; yayınlandığı gün [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) suçlamadı. Eski sürüm sizdeyse [yenisini indirin](https://github.com/Ilyas-jpg/musallat-silici/releases/latest).
+
+Antivirüsler kurallarını her gün değiştirir, bu yüzden ileride yine uyaran çıkabilir. O zaman dosyanın özetini yukarıdaki yöntemle doğrulayın; tutuyorsa antivirüsünüze yanlış alarm bildirimi gönderebilir ve [bize de haber verebilirsiniz](https://github.com/Ilyas-jpg/musallat-silici/issues/new/choose).
 
 ## Antivirüs yerine geçer mi?
 

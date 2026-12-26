@@ -11,6 +11,7 @@ Hiçbir denemede gerçek virüs yoktur. Virüsün geri çözülmüş kodundan ne
 | Sahte enfekte bilgisayar ve flaş | 26 belgenin tamamı korundu. Aşıdan sonra virüsün kullandığı beş dosya işleminin beşi de engellendi. Geri alınca 83 öge ve 42 kayıt değeri birebir eski hâline döndü |
 | Virüsü önceden silinmiş, dosyaları gizli kalmış flaş | 12 gizleme yönteminin 12'si açıldı, Windows'un kendi gizlilerine dokunulmadı |
 | 36 zor durum | Temizlik sürerken çekilen bellek, antivirüsün kilitlediği dosya, yetkisiz klasör, 260 harften uzun yol, ezilmeye çalışılan bağlantılı dosya, reklam engelleme listesi ve benzerleri. İki işlemci mimarisinde ve beş dil ayarında geçti |
+| Öteki antivirüsler | 1.2 sürümü yayınlandığı gün [VirusTotal'daki 70 antivirüse](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) tarattırıldı, hiçbiri suçlamadı. 1.1'i 69'undan 13'ü virüs sanmıştı; nedeni ve çözümü [burada](nasil-calisir.md#aranan-adlar-nerede-durur) |
 | Virüse benzeyen masum düzenler | Aynı motorla yapılmış oyunlar, hizmet sarmalayıcıları, teknisyen ve geliştirici flaşları, Mac'ten kalan dosyalar: hiçbiri suçlanmadı |
 | Dört gerçek Windows'un kendi diskleri | Toplam 6.759.742 dosya, yanlış suçlama yok |
 | Windows'un biçimlediği sanal diskler | FAT16, FAT32, exFAT, NTFS ve yeniden biçimlenmiş FAT32. Silinen dosyalar kurtarıldı; bilerek iç içe parçalanan bir ikisi gelmedi, onlara da "sağlam" denmedi. 16.000 belgenin bir bölümü açılmışken çekilen disk yeniden takılınca tamamlandı, geri alma aynı harfe takılan başka belleğe dokunmadı |
@@ -35,7 +36,7 @@ Sunucu sürümleri Windows 10 ve 11 ile aynı çekirdeği paylaşır, ama Window
 - **Gerçek virüs.** Bilerek indirilmedi. Taklitler virüsün bilinen davranışlarını kapsar; bilinmeyen bir kopya farklı davranabilir.
 - **Windows 7, 8, 8.1 ve 10.** Program bu sürümlerde bulunmayan hiçbir .NET işlevini kullanmaz, bunu derleyici denetler; ama o sürümlerin kendisinde çalıştırılmadı.
 - **Takılı gerçek bir flaş bellek.** Denemeler sanal diskler, disk imajları ve gerçek bir flaşın bire bir kopyasıyla yapıldı.
-- **Piyasadaki bütün antivirüsler.** Yalnız Microsoft Defender açıkken denendi.
+- **Öteki antivirüslerle yan yana çalışma.** VirusTotal yalnız dosyayı tarar. Program çalışırken arka planda yalnız Microsoft Defender açıktı.
 
 Bunlardan birinde deneyip sonucu [yazarsanız](https://github.com/Ilyas-jpg/musallat-silici/issues/new/choose) burayı güncelleriz.
 

@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 1.2 (26 Aralık 2026)
+
+- Öteki antivirüslerin yanlış alarmı giderildi. Program, aradığı virüsün adlarını ve izlerini içinde düz yazı olarak taşıdığı için 69 antivirüsten 13'ü onu virüsün kendisi sanıyordu. 1.2 sürümünü [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) suçlamadı.
+- Aranan adlar, adresler ve kayıt yolları okunur tek bir listede toplandı: `kaynak/imza.txt`.
+
 ## 1.1 (26 Aralık 2026)
 
 Herkese açık ilk sürüm.

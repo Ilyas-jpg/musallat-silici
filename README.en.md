@@ -33,6 +33,8 @@ The executable is not code signed, so SmartScreen warns on first run. Released f
 gh attestation verify .\MusallatSilici.exe --repo Ilyas-jpg/musallat-silici
 ```
 
+On the day of its release, version 1.2 was flagged by [none of the 70 engines on VirusTotal](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1). Version 1.1 was flagged by 13 of 69, because it carried the names it searches for as plain text.
+
 If you work for an antivirus vendor: the repository contains no malware samples. Files under `test/taklit` are harmless stand-ins that only carry the author stamp the worm leaves in its version information.
 
 ## Building

@@ -27,6 +27,10 @@ Dosya adı tek başına kanıt sayılmaz. Güçlüden zayıfa:
 
 **Şüpheli** ögeler listede işaretsiz gelir. Nedeni altında yazar, karar kullanıcınındır.
 
+### Aranan Adlar Nerede Durur
+
+Aranan adlar, adresler ve kayıt yolları `kaynak/imza.txt` dosyasında okunur hâlde durur, programa ise sıkıştırılarak girer. Nedeni öteki antivirüsler: 1.1 sürümünde liste programın içinde düz yazıydı ve 69 antivirüsten 13'ü bu programı, aradığı virüs sandı. Sözgelimi ClamAV'ın kuralı yalnızca şu: içinde `MusaLLaT.exe` yazan her program virüstür. Antivirüsler kendi listelerini de bu yüzden düz yazı olarak saklamaz. 1.2'de suçlayan kalmadı.
+
 ## Gizlenmiş Dosyalar
 
 Flaş bellekte bir belgenin gizli olmasının olağan bir nedeni yoktur; hepsi seçili gelir. Bilgisayarda ise kişi kendisi gizlemiş olabilir: virüs izi yoksa gösterilir ama seçilmez.
@@ -76,7 +80,8 @@ Program yönetici izniyle çalışabildiği için başkasının hazırladığı 
 | Dosya | İçinde |
 |---|---|
 | `kaynak/Win32.cs` | Uzun yol, tutamaç, imza doğrulama, sürücü bilgisi |
-| `kaynak/Imza.cs` | Virüs imzaları, `autorun.inf`, kısayol, `hosts` ve Ramnit çözümleme |
+| `kaynak/imza.txt`, `ImzaListesi.cs` | Aranan adlar, adresler ve kayıt yolları; listeyi açan bölüm |
+| `kaynak/Imza.cs` | Dosyanın kimliği, `autorun.inf`, kısayol, `hosts` ve Ramnit çözümleme |
 | `kaynak/Tarayici.cs` | Gezinti ve hüküm |
 | `kaynak/Temizleyici.cs` | Karantina, onarım, aşı, geri alma |
 | `kaynak/Kurtarma.cs` | FAT, exFAT, NTFS okuma ve içerik araması |

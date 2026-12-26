@@ -55,6 +55,7 @@ Virüs yok ama klasörler boş görünüyorsa *Gizlenenleri Göster*, dosya orad
 | 36 zor durum | Temizlik sürerken çekilen, yazmaya kapalı, antivirüsün kilitlediği, çok uzun adlı… 36'sı da geçti |
 | Gerçek Windows diskleri | FAT16, FAT32, exFAT ve NTFS diskler Windows'a biçimletilip silindi, işin ortasında çekildi, yerine yanlış bellek takıldı; üç ayrı Windows'ta doğru davrandı |
 | Gerçek arızalı bir flaş | Daha önce elle kurtarılmış 567 belgenin tamamı bulundu; "sağlam" denen 577 belgenin hepsi başka programlarla da açıldı |
+| Öteki antivirüsler | 1.2 sürümünü [VirusTotal'daki 70 antivirüsün hiçbiri](https://www.virustotal.com/gui/file/10d92f51fdaeea3179e1c6a5976dc33084e15eb22de2a08fcdbb6c38c01022a1) suçlamadı |
 | Yanlış suçlama | Dört ayrı bilgisayarın disklerinde 6,7 milyon dosyaya bakıldı, hiçbir masum dosya suçlanmadı |
 
 Denemeler virüsün kendisiyle değil, yaptıklarını taklit eden zararsız dosyalarla yapıldı. Nasıl sınandığı ve **neyin denenmediği** [Sınama](belgeler/sinama.md) sayfasında.
