@@ -244,16 +244,7 @@ namespace MusallatSilici
         {
             foreach (string b in p.Belgeler)
                 belgeKokleri.Add(b);
-            foreach (
-                string y in new[]
-                {
-                    "",
-                    @"\AppData\Roaming",
-                    @"\AppData\Local",
-                    @"\AppData\Local\Temp",
-                    @"\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup",
-                }
-            )
+            foreach (string y in new[] { "", @"\AppData\Roaming", @"\AppData\Local", @"\AppData\Local\Temp", Imza.BaslangicKlasoru })
                 ozelYerler.Add(p.Yol + y);
         }
 
@@ -596,7 +587,7 @@ namespace MusallatSilici
                 }
                 if (kok.Bellek && uz == ".dll" && !g.Bulutta && RamnitBuyuk(g.Yol))
                     ramnitBuyuk.Add(g);
-                if (g.Ad.Equals("autorun.inf", StringComparison.OrdinalIgnoreCase))
+                if (g.Ad.Equals(Imza.Otomatik, StringComparison.OrdinalIgnoreCase))
                 {
                     if (kok.Bellek || k.Derinlik == 0)
                         autorun.Add(g);
@@ -794,7 +785,7 @@ namespace MusallatSilici
             foreach (var p in o.Profiller)
             {
                 yerler.Add(p.Yol + @"\AppData\Roaming");
-                yerler.Add(p.Yol + @"\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup");
+                yerler.Add(p.Yol + Imza.BaslangicKlasoru);
                 yerler.AddRange(p.Belgeler);
             }
             yerler.Add(o.WindowsKok);
@@ -862,7 +853,7 @@ namespace MusallatSilici
             foreach (var p in o.Profiller)
             {
                 bool iz =
-                    Dosya.DosyaVar(p.Yol + @"\AppData\Roaming\Declare.ini")
+                    Dosya.DosyaVar(p.Yol + Imza.Iz)
                     || okunan.Any(a => Altinda(a.Yol, p.Yol) && Imza.KesinKanit(a.Pe) != null)
                     || kilitli.Any(a => a.Kilik && !a.Uygulama && Altinda(a.Yol, p.Yol));
                 if (!iz)
@@ -1267,7 +1258,7 @@ namespace MusallatSilici
             {
                 if (!SistemDahil && !ZatenTaraniyor(p.Yol))
                     continue;
-                string y = p.Yol + @"\AppData\Roaming\Declare.ini";
+                string y = p.Yol + Imza.Iz;
                 if (!Dosya.DosyaVar(y))
                     continue;
                 try
@@ -1379,7 +1370,7 @@ namespace MusallatSilici
                     if (suclu.Contains(y))
                         n = "bulunan virüsü";
                     else if (VirusAdli(Dosya.Govde(Dosya.AdAl(d))))
-                        n = "MusaLLaT.exe dosyasını";
+                        n = Imza.VirusAdi + ".exe dosyasını";
                     else if (gizliMi)
                     {
                         n =
@@ -1427,7 +1418,7 @@ namespace MusallatSilici
         }
 
         static readonly Regex WindowsAraci = new Regex(
-            @"^(cmd|wscript|cscript|mshta|powershell|rundll32|regsvr32|msiexec|explorer|shell32|attrib|imageres|start)\.",
+            "^(" + Imza.Yorumlayicilar + @"|explorer|shell32|attrib|imageres|start)\.",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
         );
 
@@ -1646,14 +1637,7 @@ namespace MusallatSilici
         void Baslangic()
         {
             foreach (string kv in o.Kovanlar)
-            foreach (
-                string a in new[]
-                {
-                    @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
-                    @"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",
-                    @"SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Run",
-                }
-            )
+            foreach (string a in ImzaListesi.Al("baslangic"))
                 using (var k = o.Ac(kv, a, false))
                 {
                     if (k == null)
@@ -1669,35 +1653,37 @@ namespace MusallatSilici
                             Kayit(kv, a, ad, "Virüs Windows açılınca kendini buradan başlatıyor", Kesinlik.Kesin);
                     }
                 }
-            const string w = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon";
+            string[] ot = ImzaListesi.Tablo("oturum")[0];
+            string w = ot[0],
+                acilan = ot[1];
             using (var k = o.Ac("HKLM", w, false))
             {
-                string v = k == null ? null : k.GetValue("Userinit") as string;
+                string v = k == null ? null : k.GetValue(acilan) as string;
                 if (v == null)
                     return;
                 foreach (string x in v.Split(',').Select(q => q.Trim()).Where(q => q.Length > 0))
                 {
                     string y = Environment.ExpandEnvironmentVariables(Imza.IlkSozcuk(x));
-                    if (Dosya.AdAl(y).StartsWith("userinit", StringComparison.OrdinalIgnoreCase))
+                    if (Dosya.AdAl(y).StartsWith(acilan, StringComparison.OrdinalIgnoreCase))
                         continue;
                     // Kurum yazılımları da buraya program ekler; yalnız virüs olduğu bilinen dosyada kendiliğinden seçilir.
                     if (suclu.Contains(y))
                         Kayit(
                             "HKLM",
                             w,
-                            "Userinit",
+                            acilan,
                             "Oturum açılırken virüs çalıştırılıyor: " + y,
                             Kesinlik.Guclu,
-                            Path.Combine(o.WindowsKok, @"system32\userinit.exe") + ","
+                            Path.Combine(o.WindowsKok, ot[2]) + ","
                         );
                     else if (s.Ramnit && (!Dosya.DosyaVar(y) || !DijitalImza.Gecerli(y)))
                         Kayit(
                             "HKLM",
                             w,
-                            "Userinit",
+                            acilan,
                             "Oturum açılırken tanınmayan bir program çalıştırılıyor: " + y,
                             Kesinlik.Supheli,
-                            Path.Combine(o.WindowsKok, @"system32\userinit.exe") + ","
+                            Path.Combine(o.WindowsKok, ot[2]) + ","
                         );
                     else
                         continue;
@@ -1718,35 +1704,14 @@ namespace MusallatSilici
         {
             // Okul ve kurum bilgisayarlarında bu yasakları yönetici de koyabilir; virüs izi yoksa yalnız bilgi verilir.
             Kesinlik k = kanit ? Kesinlik.Guclu : Kesinlik.Bilgi;
-            const string pe = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer",
-                ps = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System";
             foreach (string kv in o.Kovanlar)
-            foreach (
-                var q in new[]
-                {
-                    new[] { ps, "DisableTaskMgr", "Görev Yöneticisi kapatılmış" },
-                    new[] { ps, "DisableRegistryTools", "Kayıt Defteri Düzenleyicisi kapatılmış" },
-                    new[] { @"SOFTWARE\Policies\Microsoft\Windows\System", "DisableCMD", "Komut İstemi kapatılmış" },
-                    new[] { pe, "NoFolderOptions", "Klasör Seçenekleri kapatılmış" },
-                    new[] { pe, "NoRun", "Çalıştır penceresi kapatılmış" },
-                    new[] { pe, "NoDrives", "Bazı sürücüler Gezgin'den gizlenmiş" },
-                    new[] { pe, "NoViewOnDrive", "Bazı sürücülerin açılması yasaklanmış" },
-                }
-            )
+            foreach (var q in ImzaListesi.Tablo("yasak"))
                 using (var a = o.Ac(kv, q[0], false))
                     if (a != null && Sayi(a.GetValue(q[1])) != 0)
                         Kayit(kv, q[0], q[1], q[2], k);
             // "Gizli dosyaları göster" seçeneğinin tutmaması bu değerlerin bozulmasındandır; her Windows'ta sabittir.
-            const string gz = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\";
-            foreach (
-                var q in new[]
-                {
-                    new[] { @"Hidden\SHOWALL", "CheckedValue", "1" },
-                    new[] { @"Hidden\NOHIDDEN", "CheckedValue", "2" },
-                    new[] { "SuperHidden", "UncheckedValue", "1" },
-                }
-            )
-                using (var a = o.Ac("HKLM", gz + q[0], false))
+            foreach (var q in ImzaListesi.Tablo("gizli-ayar"))
+                using (var a = o.Ac("HKLM", q[0], false))
                     if (
                         a != null
                         && a.GetValue(q[1]) != null
@@ -1757,29 +1722,29 @@ namespace MusallatSilici
                     )
                         Kayit(
                             "HKLM",
-                            gz + q[0],
+                            q[0],
                             q[1],
                             "\"Gizli dosyaları göster\" ayarı çalışmaz hâle getirilmiş",
                             Kesinlik.Guclu,
                             int.Parse(q[2], CultureInfo.InvariantCulture),
                             RegistryValueKind.DWord
                         );
-            const string wp = @"SYSTEM\CurrentControlSet\Control\StorageDevicePolicies",
-                wu = @"SYSTEM\CurrentControlSet\Services\wuauserv";
-            using (var a = o.Ac("HKLM", wp, false))
-                if (a != null && Sayi(a.GetValue("WriteProtect")) != 0)
-                    Kayit("HKLM", wp, "WriteProtect", "Bütün USB bellekler yazmaya karşı kilitlenmiş", k);
+            var usb = ImzaListesi.Tablo("usb-kilidi")[0];
+            using (var a = o.Ac("HKLM", usb[0], false))
+                if (a != null && Sayi(a.GetValue(usb[1])) != 0)
+                    Kayit("HKLM", usb[0], usb[1], "Bütün USB bellekler yazmaya karşı kilitlenmiş", k);
             // Aşağıdakileri birçok kişi bilerek kapatır; bilgisayarda virüs izi yoksa söz bile edilmez.
-            using (var a = o.Ac("HKLM", wu, false))
-                if (a != null && a.GetValue("Start") != null)
+            var wu = ImzaListesi.Tablo("guncelleme")[0];
+            using (var a = o.Ac("HKLM", wu[0], false))
+                if (a != null && a.GetValue(wu[1]) != null)
                 {
-                    if (a.GetValueKind("Start") != RegistryValueKind.DWord)
-                        Kayit("HKLM", wu, "Start", "Windows Update hizmetinin kaydı bozulmuş", Kesinlik.Guclu, 3, RegistryValueKind.DWord);
-                    else if (kanit && Sayi(a.GetValue("Start")) == 4)
+                    if (a.GetValueKind(wu[1]) != RegistryValueKind.DWord)
+                        Kayit("HKLM", wu[0], wu[1], "Windows Update hizmetinin kaydı bozulmuş", Kesinlik.Guclu, 3, RegistryValueKind.DWord);
+                    else if (kanit && Sayi(a.GetValue(wu[1])) == 4)
                         Kayit(
                             "HKLM",
-                            wu,
-                            "Start",
+                            wu[0],
+                            wu[1],
                             "Windows Update hizmeti kapatılmış; bilerek kapattıysanız dokunmayın",
                             Kesinlik.Bilgi,
                             3,
@@ -1788,19 +1753,14 @@ namespace MusallatSilici
                 }
             if (!kanit)
                 return;
-            using (var a = o.Ac("HKLM", ps, false))
-                if (a != null && a.GetValue("EnableLUA") != null && Sayi(a.GetValue("EnableLUA")) == 0)
-                    Kayit("HKLM", ps, "EnableLUA", "Kullanıcı Hesabı Denetimi kapatılmış", k, 1, RegistryValueKind.DWord);
-            foreach (
-                string y in new[]
-                {
-                    @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore",
-                    @"SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore",
-                }
-            )
-                using (var a = o.Ac("HKLM", y, false))
-                    if (a != null && Sayi(a.GetValue("DisableSR")) != 0)
-                        Kayit("HKLM", y, "DisableSR", "Sistem Geri Yükleme kapatılmış", k);
+            var hd = ImzaListesi.Tablo("hesap-denetimi")[0];
+            using (var a = o.Ac("HKLM", hd[0], false))
+                if (a != null && a.GetValue(hd[1]) != null && Sayi(a.GetValue(hd[1])) == 0)
+                    Kayit("HKLM", hd[0], hd[1], "Kullanıcı Hesabı Denetimi kapatılmış", k, 1, RegistryValueKind.DWord);
+            foreach (var q in ImzaListesi.Tablo("geri-yukleme"))
+                using (var a = o.Ac("HKLM", q[0], false))
+                    if (a != null && Sayi(a.GetValue(q[1])) != 0)
+                        Kayit("HKLM", q[0], q[1], "Sistem Geri Yükleme kapatılmış", k);
         }
 
         void Hosts()
@@ -1825,74 +1785,9 @@ namespace MusallatSilici
                 );
         }
 
-        /// Virüsün hedef aldığı dosya türü kayıtlarının Windows'taki asıl değerleri. Yalnız Windows 7'den 11'e her sürümde bulunanlar.
-        public static readonly string[][] TurTablosu =
-        {
-            new[] { ".exe", "", "exefile" },
-            new[] { ".com", "", "comfile" },
-            new[] { ".bat", "", "batfile" },
-            new[] { ".cmd", "", "cmdfile" },
-            new[] { ".lnk", "", "lnkfile" },
-            new[] { ".scr", "", "scrfile" },
-            new[] { ".reg", "", "regfile" },
-            new[] { ".inf", "", "inffile" },
-            new[] { ".ini", "", "inifile" },
-            new[] { ".txt", "", "txtfile" },
-            new[] { ".dll", "", "dllfile" },
-            new[] { ".sys", "", "sysfile" },
-            new[] { ".cpl", "", "cplfile" },
-            new[] { ".msc", "", "MSCFile" },
-            new[] { ".msi", "", "Msi.Package" },
-            new[] { ".htm", "", "htmlfile" },
-            new[] { ".html", "", "htmlfile" },
-            new[] { ".url", "", "InternetShortcut" },
-            new[] { ".jpg", "", "jpegfile" },
-            new[] { ".jpeg", "", "jpegfile" },
-            new[] { ".png", "", "pngfile" },
-            new[] { ".gif", "", "giffile" },
-            new[] { ".bmp", "", "Paint.Picture" },
-            new[] { ".ico", "", "icofile" },
-            new[] { ".ttf", "", "ttffile" },
-            new[] { ".zip", "", "CompressedFolder" },
-            new[] { "exefile", "", "Application" },
-            new[] { @"exefile\shell\open\command", "", "\"%1\" %*" },
-            new[] { @"exefile\shell\runas\command", "", "\"%1\" %*" },
-            new[] { @"exefile\DefaultIcon", "", "%1" },
-            new[] { @"comfile\shell\open\command", "", "\"%1\" %*" },
-            new[] { @"batfile\shell\open\command", "", "\"%1\" %*" },
-            new[] { @"cmdfile\shell\open\command", "", "\"%1\" %*" },
-            new[] { @"scrfile\shell\open\command", "", "\"%1\" /S" },
-            new[] { "lnkfile", "", "Shortcut" }, // "IsShortcut" değeri yok sayılır: kısayol okunu kaldıranlar onu bilerek siler
-            new[] { @"lnkfile\CLSID", "", "{00021401-0000-0000-C000-000000000046}" },
-            new[] { @"lnkfile\shellex\IconHandler", "", "{00021401-0000-0000-C000-000000000046}" },
-            new[] { @".lnk\ShellEx\{000214F9-0000-0000-C000-000000000046}", "", "{00021401-0000-0000-C000-000000000046}" },
-            new[] { "Folder", "", "Folder" },
-            new[] { "Directory", "", "File Folder" },
-        };
-        static readonly HashSet<string> Calistiran = new HashSet<string>
-        {
-            @"exefile\shell\open\command",
-            @"exefile\shell\runas\command",
-            @"comfile\shell\open\command",
-            @"batfile\shell\open\command",
-            @"cmdfile\shell\open\command",
-            ".exe",
-        };
-
-        // Bu türlerin varsayılan değeri her Windows sürümünde doludur; .ini gibi ötekilerde boş olması olağandır.
-        static readonly HashSet<string> Cekirdek = new HashSet<string>
-        {
-            ".exe",
-            ".com",
-            ".bat",
-            ".cmd",
-            ".lnk",
-            ".scr",
-            ".reg",
-            ".msi",
-            ".dll",
-            "lnkfile",
-        };
+        static readonly string[][] TurTablosu = ImzaListesi.Tablo("tur");
+        static readonly HashSet<string> Calistiran = ImzaListesi.Kume("tur-calistiran");
+        static readonly HashSet<string> Cekirdek = ImzaListesi.Kume("tur-cekirdek");
 
         void Turler(bool kanit)
         {
@@ -1916,13 +1811,13 @@ namespace MusallatSilici
             foreach (var t in eksik)
                 Kayit("HKLM", kok + t[0], t[1], "Dosya türü kaydı silinmiş: bu türdeki dosyalar açılmaz", kes, t[2]);
             foreach (string kv in o.Kovanlar.Skip(1))
-            foreach (string x in new[] { ".exe", @"exefile\shell\open\command" })
+            foreach (string x in ImzaListesi.Al("tur-kullanici"))
                 using (var a = o.Ac(kv, kok + x, false))
                 {
                     string v = a == null ? null : a.GetValue("") as string;
                     if (v == null)
                         continue;
-                    string asil = x == ".exe" ? "exefile" : "\"%1\" %*";
+                    string asil = TurTablosu.First(t => t[0] == x)[2];
                     if (!v.Equals(asil, StringComparison.OrdinalIgnoreCase))
                         Kayit(kv, kok + x, "", "Program açılışı bu kullanıcı için kaçırılmış: " + v, Kesinlik.Guclu, asil);
                 }

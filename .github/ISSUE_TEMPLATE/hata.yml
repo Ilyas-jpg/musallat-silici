@@ -27,7 +27,7 @@ body:
     attributes:
       label: Program sürümü
       description: Sol alt köşede yazar.
-      placeholder: "1.1"
+      placeholder: "1.2"
     validations: { required: true }
   - type: textarea
     id: kayit

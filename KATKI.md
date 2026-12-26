@@ -33,6 +33,7 @@ Yaklaşık iki dakika sürer, gerçek virüs içermez ve bilgisayarınızın aya
 
 - **Önce sınama.** Düzelttiğiniz hatayı gösteren bir durum ekleyin; düzeltmeden önce kaldığını, sonra geçtiğini görün. Durumların çoğu `test/senaryo.py` içinde birkaç satırdır.
 - **Suçlayan kural eklerken masumu düşünün.** Yeni bir tanıma kuralı, aynı kalıba uyan masum dosyaları da adıyla ele almalı. `test/masum_kur.py` böyle örneklerin listesidir.
+- **Virüse ait adlar koda yazılmaz.** Dosya adı, adres ve kayıt yolu `kaynak/imza.txt` listesine eklenir. Programın içinde düz yazı olarak dururlarsa öteki antivirüsler bizi aradığımız virüs sanıyor; `izler` sınaması bunu denetler.
 - **Kaynak sürücüye yazan kod girmez.** Kurtarma bölümü yalnız okur.
 - **.NET Framework 4.5'in dışına çıkmayın.** Çıkarsanız derleme zaten durur.
 - Kod Türkçe adlandırılmıştır. Yorum, kodun ne yaptığını değil neden öyle yaptığını anlatır.

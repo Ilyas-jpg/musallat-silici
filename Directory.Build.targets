@@ -1,0 +1,39 @@
+<Project>
+    <!--
+    kaynak\imza.txt programa düz yazı olarak girmez, sıkıştırılır: öteki antivirüsler aradığımız virüsün adını ve izlerini
+    içimizde düz yazı olarak görünce bu programı virüs sanıyor.
+  -->
+    <UsingTask
+        TaskName="ImzaSikistir"
+        TaskFactory="RoslynCodeTaskFactory"
+        AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll"
+    >
+        <ParameterGroup>
+            <Liste ParameterType="System.String" Required="true" />
+            <Cikti ParameterType="System.String" Required="true" />
+        </ParameterGroup>
+        <Task>
+            <Using Namespace="System.IO" />
+            <Using Namespace="System.IO.Compression" />
+            <Using Namespace="System.Text" />
+            <Code Type="Fragment" Language="cs">
+                <![CDATA[
+        byte[] b = new UTF8Encoding(false).GetBytes(File.ReadAllText(Liste, Encoding.UTF8).Replace("\r\n", "\n"));
+        Directory.CreateDirectory(Path.GetDirectoryName(Cikti));
+        using (var y = File.Create(Cikti))
+        using (var d = new DeflateStream(y, CompressionLevel.Optimal))
+            d.Write(b, 0, b.Length);
+        ]]>
+            </Code>
+        </Task>
+    </UsingTask>
+    <Target Name="ImzaEkle" BeforeTargets="AssignTargetPaths">
+        <PropertyGroup>
+            <ImzaCikti>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)imza.bin</ImzaCikti>
+        </PropertyGroup>
+        <ImzaSikistir Liste="$(MSBuildThisFileDirectory)kaynak\imza.txt" Cikti="$(ImzaCikti)" />
+        <ItemGroup>
+            <EmbeddedResource Include="$(ImzaCikti)" LogicalName="imza" />
+        </ItemGroup>
+    </Target>
+</Project>

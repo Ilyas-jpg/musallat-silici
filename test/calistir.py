@@ -84,6 +84,20 @@ def taklitleri_derle():
 # ------------------------------------------------------------------ sınamalar
 
 
+def izler(_):
+    """Virüsün izleri programda düz yazı olarak durmuyor; dursa öteki antivirüsler bizi aradığımız virüs sanar"""
+    liste = (KOK / "kaynak" / "imza.txt").read_text(encoding="utf-8")
+    bolum = dict(re.findall(r"^\[(.+?)\]\n(.+?)(?:\n\n|\n?\Z)", liste, re.M | re.S))
+    bakilan = """damga asi-ad iz ramnit-bolum otomatik baslangic baslangic-klasoru oturum yasak usb-kilidi hesap-denetimi
+        geri-yukleme denetimli-klasor acilis-sirasi hosts-yol hosts-alan tur-calistiran""".split()
+    iz = {y for a in bakilan for x in bolum[a].split("\n") for y in x.split("|")[:2] if len(y) > 5}
+    for p in (PROGRAM, KOMUT):
+        b = p.read_bytes().lower()
+        kalan = sorted(y for y in iz if y.encode().lower() in b or y.encode("utf-16le").lower() in b)
+        bekle(not kalan, f"{p.name} içinde düz yazı: {kalan}")
+    return f"{len(iz)} iz arandı, hiçbiri yok"
+
+
 def uctan_uca(k):
     """Sahte enfekte bilgisayar ve flaş: temizle, aşıla, geri al"""
     flas, pc = k / "Flas", k / "PC"
@@ -232,7 +246,7 @@ def disk(k):
     return "ayrıntı yukarıda"
 
 
-SINAMALAR = [uctan_uca, gizleme, masum, senaryo, diller, bit32, imaj, kurtarma, kurtarma_zor, arayuz, buyuk, program, disk]
+SINAMALAR = [izler, uctan_uca, gizleme, masum, senaryo, diller, bit32, imaj, kurtarma, kurtarma_zor, arayuz, buyuk, program, disk]
 
 
 # ------------------------------------------------------------------ koşucu

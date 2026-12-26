@@ -365,7 +365,7 @@
               Content="Yönetici Olarak Aç"
               Visibility="Collapsed"
             />
-            <TextBlock Text="Sürüm 1.1" Foreground="White" FontSize="14" Margin="0,16,0,0" />
+            <TextBlock Text="Sürüm 1.2" Foreground="White" FontSize="14" Margin="0,16,0,0" />
           </StackPanel>
         </DockPanel>
       </Border>

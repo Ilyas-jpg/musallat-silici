@@ -620,9 +620,12 @@ namespace MusallatSilici
         {
             KayitYaz(b.Kovan, b.Anahtar, b.Deger, b.DegerSil ? null : b.YeniDeger, b.YeniTur);
             r.Ayar++;
-            if (b.Deger == "EnableLUA" || b.Deger == "Start")
+            if (YenidenBaslatan.Contains(b.Deger))
                 r.YenidenBaslat = true;
         }
+
+        // Bu ayarlar ancak Windows yeniden başlayınca geçerli olur.
+        static readonly string[] YenidenBaslatan = { ImzaListesi.Tablo("hesap-denetimi")[0][1], ImzaListesi.Tablo("guncelleme")[0][1] };
 
         const string BosHosts =
             "# Copyright (c) 1993-2009 Microsoft Corp.\r\n#\r\n# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n#\r\n#\t127.0.0.1       localhost\r\n#\t::1             localhost\r\n";
@@ -1126,9 +1129,10 @@ namespace MusallatSilici
         /// Açılışta silinmek üzere sıraya konmuş dosyayı sıradan çıkarır.
         void AcilisSilmesiniIptalEt(string yol)
         {
-            using (var a = o.Ac("HKLM", @"SYSTEM\CurrentControlSet\Control\Session Manager", true))
+            var s = ImzaListesi.Tablo("acilis-sirasi")[0];
+            using (var a = o.Ac("HKLM", s[0], true))
             {
-                var v = a.GetValue("PendingFileRenameOperations") as string[];
+                var v = a.GetValue(s[1]) as string[];
                 if (v == null)
                     return;
                 var yeni = new List<string>();
@@ -1143,9 +1147,9 @@ namespace MusallatSilici
                 if (yeni.Count == v.Length)
                     return;
                 if (yeni.Count == 0)
-                    a.DeleteValue("PendingFileRenameOperations", false);
+                    a.DeleteValue(s[1], false);
                 else
-                    a.SetValue("PendingFileRenameOperations", yeni.ToArray(), RegistryValueKind.MultiString);
+                    a.SetValue(s[1], yeni.ToArray(), RegistryValueKind.MultiString);
             }
         }
     }
@@ -1153,7 +1157,7 @@ namespace MusallatSilici
     /// Virüs kendini hep aynı adlarla kopyalar. O adlarda dolu bir klasör varsa kopyalama başarısız olur.
     static class Asi
     {
-        public static readonly string[] FlasAdlari = { Imza.VirusAdi + ".exe", "Özel Dosyalar.exe", "autorun.inf" };
+        public static readonly string[] FlasAdlari = ImzaListesi.Al("asi-ad");
         const string Not = "Musallat Silici aşısı - silmeyin.txt";
 
         public static bool AsiMi(Giris g)
@@ -1173,7 +1177,9 @@ namespace MusallatSilici
             Dosya.YeniYaz(
                 n,
                 new UTF8Encoding(true).GetBytes(
-                    "Bu bir virüs değil, boş bir klasördür. MusaLLaT.exe virüsü kendini bu adla kopyalayamasın diye buradadır.\r\nMusallat Silici tarafından "
+                    "Bu bir virüs değil, boş bir klasördür. "
+                        + Imza.VirusAdi
+                        + ".exe virüsü kendini bu adla kopyalayamasın diye buradadır.\r\nMusallat Silici tarafından "
                         + DateTime.Now.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
                         + " tarihinde konuldu. Kaldırmak için programdaki \"Yapılanı Geri Al\" sayfasını kullanın.\r\n"
                 ),

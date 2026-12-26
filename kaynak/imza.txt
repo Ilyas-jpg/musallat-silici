@@ -1,0 +1,338 @@
+# Musallat Silici imza listesi
+#
+# Programın aradığı adlar, adresler ve kayıt yolları. Yeni bir ad eklemek için ilgili bölüme satır eklemek yeter.
+#
+# Liste programa düz yazı olarak girmez, derlenirken sıkıştırılır (Directory.Build.targets). Öteki antivirüsler virüsü böyle
+# yazılardan tanır: ClamAV, içinde virüsün dosya adı geçen her programı virüs sayıyor. Bu yüzden buradakiler C# koduna da
+# yazılmaz; test/calistir.py derlenen programı buna göre denetler.
+#
+# [bölüm] başlığının altındaki her satır bir ögedir. Birden çok alanı olan satırlarda ayraç "|" işaretidir.
+
+# Yayımlanmış laboratuvar raporlarındaki örneklerin özetleri (ANY.RUN, Hybrid Analysis, herdProtect, Reason, Greatis)
+[ozet]
+d98ca9de107c1f0c55d62a48d2af195269d3bf2a164595e2e33d57b4ff975a2b
+c965c7308ea7659180465a2746a984f03ccc6588421eb53c5e19b9b8e6eb303c
+49a619149b838bad5286d4a23083117cbe042109e91db19bfdb8d142096b98e8
+d4d391181df52ea7fd8d6785b2333545cf70512c9e9b6f53413cda0263da90fe
+a7dda864a22419f96d036806a1f4d1445f3af731
+85f64eb64165592cab1ee1dfa09a06da47790fe2
+55c38db4b199f52bd5fe466746852a6c
+7d7ffedf21f5f2dd6c1e905247ca690b
+18bfe9fe280f30b47743f7583bb640f2
+bdc66c80909513a53bf2cec2104e079a
+
+# Virüsün adı
+[virus]
+MusaLLaT
+
+# Yazarın dosyanın sürüm bilgisine bıraktığı imza. Kendi silicisi de kopyaları bununla tanıyordu
+[damga]
+z3r0_x
+
+# Virüsün ve yakın akrabalarının kullandığı sabit adlar (uzantısız)
+[bilinen-ad]
+MusaLLaT
+MusaLLaTmgr
+Özel Dosyalar
+Ozel Dosyalar
+Yeni Klasör
+Yeni Klasor
+yeniklasör
+yeniklasörr
+New Folder
+NewFolder
+Gulkiz
+Gülkız
+Gülkızı
+Gulkizi
+autorun.inf
+SystemVolumeInformation
+System Volume Information
+bdsanitize2.dir
+
+# Aşının flaşta kapattığı adlar
+[asi-ad]
+MusaLLaT.exe
+Özel Dosyalar.exe
+autorun.inf
+
+# Virüsün bilgisayara yerleşince bıraktığı tarih dosyası, kullanıcı klasöründen sonrası
+[iz]
+\AppData\Roaming\Declare.ini
+
+# Ramnit virüsünün programlara eklediği bölüm
+[ramnit-bolum]
+.rmnet
+
+# Bellek takılınca Windows'un okuduğu dosya ve simgesi
+[otomatik]
+autorun.inf
+
+[otomatik-simge]
+autorun.ico
+
+# Komut çalıştırabilen Windows araçları: kısayolda bunlar geçiyorsa kısayol incelenir
+[yorumlayici]
+cmd
+wscript
+cscript
+mshta
+powershell
+rundll32
+regsvr32
+msiexec
+
+# Açılışta çalışanlar: kayıt yolları ve klasör
+[baslangic]
+SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce
+SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Run
+
+[baslangic-klasoru]
+\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+
+# Oturum açılırken çalışan program: yol | değer | Windows'un kendi programı
+[oturum]
+SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon|Userinit|system32\userinit.exe
+
+# Virüsün kapattığı Windows araçları: yol | değer | ekranda yazan
+[yasak]
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System|DisableTaskMgr|Görev Yöneticisi kapatılmış
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System|DisableRegistryTools|Kayıt Defteri Düzenleyicisi kapatılmış
+SOFTWARE\Policies\Microsoft\Windows\System|DisableCMD|Komut İstemi kapatılmış
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer|NoFolderOptions|Klasör Seçenekleri kapatılmış
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer|NoRun|Çalıştır penceresi kapatılmış
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer|NoDrives|Bazı sürücüler Gezgin'den gizlenmiş
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer|NoViewOnDrive|Bazı sürücülerin açılması yasaklanmış
+
+# "Gizli dosyaları göster" seçeneğinin çalışması için gereken değerler: yol | değer | olması gereken
+[gizli-ayar]
+SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\Hidden\SHOWALL|CheckedValue|1
+SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\Hidden\NOHIDDEN|CheckedValue|2
+SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\SuperHidden|UncheckedValue|1
+
+# Bütün USB bellekleri yazmaya kapatan ayar: yol | değer
+[usb-kilidi]
+SYSTEM\CurrentControlSet\Control\StorageDevicePolicies|WriteProtect
+
+# Windows Update hizmeti: yol | değer
+[guncelleme]
+SYSTEM\CurrentControlSet\Services\wuauserv|Start
+
+# Kullanıcı Hesabı Denetimi: yol | değer
+[hesap-denetimi]
+SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System|EnableLUA
+
+# Sistem Geri Yükleme yasağı: yol | değer
+[geri-yukleme]
+SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore|DisableSR
+SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore|DisableSR
+
+# Windows'un "Denetimli klasör erişimi" ayarı, yalnız okunur: yol | değer
+[denetimli-klasor]
+SOFTWARE\Microsoft\Windows Defender\Windows Defender Exploit Guard\Controlled Folder Access|EnableControlledFolderAccess
+
+# Açılışta silinecek dosyaların sırası: yol | değer
+[acilis-sirasi]
+SYSTEM\CurrentControlSet\Control\Session Manager|PendingFileRenameOperations
+
+# Virüsün hosts dosyasında kapattığı güvenlik siteleri. Alt adresleri yalnız "hosts-on" listesindeyse virüsündür
+[hosts-yol]
+drivers\etc\hosts
+
+[hosts-alan]
+threatsense.net
+zma.com.ar
+antivir.com
+antiir.com.tr
+antivir.com.tr
+avg.com
+scanwith.com
+avast.com
+avast.gen.tr
+nod32.com
+nod32.com.tr
+nod32.gen.tr
+nod32-es.com
+nod32-a.com
+novirusthanks.org
+virustotal-uploader.en.softonic.com
+virscan.org
+pandasecurity.com
+pandasoftware.com
+arcabit.com
+arcabit.pl
+freedrweb.com
+drweb.com
+drweb-online.com
+eset.com
+eset.es
+eset.eu
+eset.co.uk
+eset.com.tr
+avp.com
+kaspersky.com
+kaspersky.com.mx
+kaspersky.com.tr
+kaspersky-labs.com
+my-etrust.com
+bitdefender.com
+bitdefender.es
+bitdefender.com.tr
+pctools.com
+symantec.com
+symnec.com
+symantecstore.com
+symantecliveupdate.com
+sarc.com
+mcafee.com
+networkassociates.com
+avira.com
+antivir.de
+antivir.net
+antivir-pe.com
+free-av.com
+freeav.netgate.net
+trendmicro.com
+trendsecure.com
+grisoft.com
+grisoft.cz
+clamav.net
+cert.org
+ca.com
+sophos.com
+viruslist.com
+f-secure.com
+f-prot.com
+virustotal.com
+jotti.org
+malwarebytes.com
+norton.com
+
+# Tam bu biçimiyle aranan adresler
+[hosts-tam]
+update.microsoft.com
+windowsupdate.microsoft.com
+www.microsoft.com
+microsoft.com
+89.202.157.226
+93.184.71.27
+188.240.47.45
+89.202.157.135
+89.202.157.136
+89.202.157.137
+89.202.157.138
+89.202.157.139
+
+# Virüs antivirüslerin ana, indirme ve destek adreslerini kapatır. Reklam engelleme listeleri ise "metrics", "stats" gibi ölçüm
+# adreslerini kapatır; onlara dokunulmaz
+[hosts-on]
+www
+update
+updates
+updae
+download
+downloads
+liveupdate
+dl1
+dl2
+dl3
+dlpro
+dispatch
+rads
+mast
+support
+forum
+free
+guru
+us
+la
+es
+latam
+usa
+home
+customer
+security
+securityresponse
+service1
+shop
+store
+ftp
+backup
+akamai
+housecall
+scanner
+virusscan
+vscan
+w32
+
+# Virüsün hedef aldığı dosya türü kayıtlarının Windows'taki asıl değerleri: tür | değer adı | asıl değer. Yalnız Windows 7'den 11'e
+# her sürümde bulunanlar. lnkfile türünün "IsShortcut" değeri bilerek yok: kısayol okunu kaldıranlar onu siler
+[tur]
+.exe||exefile
+.com||comfile
+.bat||batfile
+.cmd||cmdfile
+.lnk||lnkfile
+.scr||scrfile
+.reg||regfile
+.inf||inffile
+.ini||inifile
+.txt||txtfile
+.dll||dllfile
+.sys||sysfile
+.cpl||cplfile
+.msc||MSCFile
+.msi||Msi.Package
+.htm||htmlfile
+.html||htmlfile
+.url||InternetShortcut
+.jpg||jpegfile
+.jpeg||jpegfile
+.png||pngfile
+.gif||giffile
+.bmp||Paint.Picture
+.ico||icofile
+.ttf||ttffile
+.zip||CompressedFolder
+exefile||Application
+exefile\shell\open\command||"%1" %*
+exefile\shell\runas\command||"%1" %*
+exefile\DefaultIcon||%1
+comfile\shell\open\command||"%1" %*
+batfile\shell\open\command||"%1" %*
+cmdfile\shell\open\command||"%1" %*
+scrfile\shell\open\command||"%1" /S
+lnkfile||Shortcut
+lnkfile\CLSID||{00021401-0000-0000-C000-000000000046}
+lnkfile\shellex\IconHandler||{00021401-0000-0000-C000-000000000046}
+.lnk\ShellEx\{000214F9-0000-0000-C000-000000000046}||{00021401-0000-0000-C000-000000000046}
+Folder||Folder
+Directory||File Folder
+
+# Program açılışını belirleyen türler: değişmişse virüs kendini araya sokmuştur
+[tur-calistiran]
+exefile\shell\open\command
+exefile\shell\runas\command
+comfile\shell\open\command
+batfile\shell\open\command
+cmdfile\shell\open\command
+.exe
+
+# Varsayılan değeri her Windows sürümünde dolu olan türler; .ini gibi ötekilerde boş olması olağandır
+[tur-cekirdek]
+.exe
+.com
+.bat
+.cmd
+.lnk
+.scr
+.reg
+.msi
+.dll
+lnkfile
+
+# Yalnız o kullanıcı için kaçırılabilen türler
+[tur-kullanici]
+.exe
+exefile\shell\open\command

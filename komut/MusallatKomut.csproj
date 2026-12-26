@@ -13,7 +13,7 @@
     <IntermediateOutputPath>obj\x86\</IntermediateOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\kaynak\Win32.cs;..\kaynak\Imza.cs;..\kaynak\Ortam.cs;..\kaynak\Tarayici.cs;..\kaynak\Temizleyici.cs" />
+    <Compile Include="..\kaynak\Win32.cs;..\kaynak\Imza.cs;..\kaynak\ImzaListesi.cs;..\kaynak\Ortam.cs;..\kaynak\Tarayici.cs;..\kaynak\Temizleyici.cs" />
     <Compile Include="..\kaynak\Denet.cs;..\kaynak\Kurtarma.cs;..\kaynak\Komut.cs;..\kaynak\Kimlik.cs" />
   </ItemGroup>
 </Project>

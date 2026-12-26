@@ -74,7 +74,7 @@ namespace MusallatSilici
         {
             var o = new Ortam();
             o.WindowsKok = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
-            o.HostsYolu = Path.Combine(Environment.SystemDirectory, @"drivers\etc\hosts");
+            o.HostsYolu = Path.Combine(Environment.SystemDirectory, Imza.HostsYolu);
             using (var ben = WindowsIdentity.GetCurrent())
                 o.Yonetici = new WindowsPrincipal(ben).IsInRole(WindowsBuiltInRole.Administrator);
             if (o.Yonetici)
@@ -111,7 +111,7 @@ namespace MusallatSilici
                 denemeKayit = kayit,
             };
             o.WindowsKok = Path.Combine(kok, "Windows");
-            o.HostsYolu = Path.Combine(kok, @"Windows\System32\drivers\etc\hosts");
+            o.HostsYolu = Path.Combine(kok, @"Windows\System32", Imza.HostsYolu);
             o.karantina = Path.Combine(kok, "_karantina");
             o.Kullanicilar.Add("S-1-5-21-DENEME");
             string u = Path.Combine(kok, "Users");
@@ -302,11 +302,10 @@ namespace MusallatSilici
         /// Windows'un "Denetimli klasör erişimi" açıksa tanımadığı programların Belgeler ve Masaüstü'ne yazmasını engeller.
         public bool DenetimliKlasor()
         {
-            using (
-                var k = Ac("HKLM", @"SOFTWARE\Microsoft\Windows Defender\Windows Defender Exploit Guard\Controlled Folder Access", false)
-            )
+            var q = ImzaListesi.Tablo("denetimli-klasor")[0];
+            using (var k = Ac("HKLM", q[0], false))
             {
-                object v = k == null ? null : k.GetValue("EnableControlledFolderAccess");
+                object v = k == null ? null : k.GetValue(q[1]);
                 return v != null && v.ToString() == "1";
             }
         }

@@ -24,52 +24,24 @@ namespace MusallatSilici
 
     static class Imza
     {
-        // Yayımlanmış laboratuvar raporlarındaki örnekler (ANY.RUN, Hybrid Analysis, herdProtect, Reason, Greatis).
-        static readonly HashSet<string> BilinenOzet = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "d98ca9de107c1f0c55d62a48d2af195269d3bf2a164595e2e33d57b4ff975a2b",
-            "c965c7308ea7659180465a2746a984f03ccc6588421eb53c5e19b9b8e6eb303c",
-            "49a619149b838bad5286d4a23083117cbe042109e91db19bfdb8d142096b98e8",
-            "d4d391181df52ea7fd8d6785b2333545cf70512c9e9b6f53413cda0263da90fe",
-            "a7dda864a22419f96d036806a1f4d1445f3af731",
-            "85f64eb64165592cab1ee1dfa09a06da47790fe2",
-            "55c38db4b199f52bd5fe466746852a6c",
-            "7d7ffedf21f5f2dd6c1e905247ca690b",
-            "18bfe9fe280f30b47743f7583bb640f2",
-            "bdc66c80909513a53bf2cec2104e079a",
-        };
+        static readonly HashSet<string> BilinenOzet = ImzaListesi.Kume("ozet");
 
-        // Yazarın dosyaya bıraktığı imza. Kendi silicisi de kopyaları bununla tanıyordu. Ters yazılı: program kendini işaretlemesin.
-        static readonly string Damga = Ters("x_0r3z");
-        public static readonly string VirusAdi = Ters("TaLLasuM");
+        static readonly string Damga = ImzaListesi.Tek("damga");
+        public static readonly string VirusAdi = ImzaListesi.Tek("virus");
+        static readonly string RamnitAdi = ImzaListesi.Tek("ramnit-bolum");
+        public static readonly string Iz = ImzaListesi.Tek("iz");
+        public static readonly string Otomatik = ImzaListesi.Tek("otomatik");
+        static readonly string OtomatikSimge = ImzaListesi.Tek("otomatik-simge");
+        public static readonly string BaslangicKlasoru = ImzaListesi.Tek("baslangic-klasoru");
+        public static readonly string HostsYolu = ImzaListesi.Tek("hosts-yol");
+        public static readonly string Yorumlayicilar = string.Join("|", ImzaListesi.Al("yorumlayici"));
 
         static string Ters(string s)
         {
             return new string(s.Reverse().ToArray());
         }
 
-        /// Virüsün ve yakın akrabalarının kullandığı sabit adlar (uzantısız).
-        public static readonly HashSet<string> BilinenAdlar = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            VirusAdi,
-            VirusAdi + "mgr",
-            "Özel Dosyalar",
-            "Ozel Dosyalar",
-            "Yeni Klasör",
-            "Yeni Klasor",
-            "yeniklasör",
-            "yeniklasörr",
-            "New Folder",
-            "NewFolder",
-            "Gulkiz",
-            "Gülkız",
-            "Gülkızı",
-            "Gulkizi",
-            "autorun.inf",
-            "SystemVolumeInformation",
-            "System Volume Information",
-            "bdsanitize2.dir",
-        };
+        public static readonly HashSet<string> BilinenAdlar = ImzaListesi.Kume("bilinen-ad");
 
         public static readonly HashSet<string> CalisanUzanti = new HashSet<string> { ".exe", ".scr", ".com", ".pif" };
         public static readonly HashSet<string> BetikUzanti = new HashSet<string>
@@ -96,7 +68,7 @@ namespace MusallatSilici
             "desktop.ini",
             "Thumbs.db",
             "ehthumbs.db",
-            "autorun.inf",
+            Otomatik,
             "IndexerVolumeGuid",
             "WPSettings.dat",
             "Recovery",
@@ -141,7 +113,7 @@ namespace MusallatSilici
             "desktop.ini",
             "Thumbs.db",
             "ehthumbs.db",
-            "autorun.inf",
+            Otomatik,
             "IndexerVolumeGuid",
             "WPSettings.dat",
             "LOST.DIR",
@@ -149,7 +121,7 @@ namespace MusallatSilici
             "WpSystem",
             "WUDownloadCache",
             "MSOCache",
-            "autorun.ico",
+            OtomatikSimge,
             ".Trashes",
             ".Spotlight-V100",
             ".fseventsd",
@@ -242,7 +214,7 @@ namespace MusallatSilici
             int n = BitConverter.ToUInt16(b, pe + 6),
                 o = pe + 24 + BitConverter.ToUInt16(b, pe + 20);
             for (int i = 0; i < n && o + 8 <= b.Length; i++, o += 40)
-                if (Encoding.ASCII.GetString(b, o, 8).TrimEnd('\0') == ".rmnet")
+                if (Encoding.ASCII.GetString(b, o, 8).TrimEnd('\0') == RamnitAdi)
                     return true;
             return false;
         }
@@ -269,7 +241,7 @@ namespace MusallatSilici
                 int o = oh + opt + i * 40;
                 if (o + 8 > b.Length)
                     break;
-                if (Encoding.ASCII.GetString(b, o, 8).TrimEnd('\0') == ".rmnet")
+                if (Encoding.ASCII.GetString(b, o, 8).TrimEnd('\0') == RamnitAdi)
                     r.Rmnet = true;
             }
             r.Vb6 = Ara(b, Encoding.ASCII.GetBytes("MSVBVM60"), 0) >= 0 || Ara(b, Encoding.ASCII.GetBytes("msvbvm60"), 0) >= 0;
@@ -563,7 +535,7 @@ namespace MusallatSilici
         }
 
         static readonly Regex Yorumlayici = new Regex(
-            @"\b(cmd|wscript|cscript|mshta|powershell|rundll32|regsvr32|msiexec)(\.exe)?\b|%comspec%",
+            @"\b(" + Yorumlayicilar + @")(\.exe)?\b|%comspec%",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
         );
         static readonly char[] Ayrac = "\\/:*?\"<>|&;=, \t\r\n\u00A0\u3000".ToCharArray();
@@ -673,134 +645,9 @@ namespace MusallatSilici
         }
 
         // ---- hosts ----
-        static readonly string[] Guvenlik =
-        {
-            "threatsense.net",
-            "zma.com.ar",
-            "antivir.com",
-            "antiir.com.tr",
-            "antivir.com.tr",
-            "avg.com",
-            "scanwith.com",
-            "avast.com",
-            "avast.gen.tr",
-            "nod32.com",
-            "nod32.com.tr",
-            "nod32.gen.tr",
-            "nod32-es.com",
-            "nod32-a.com",
-            "novirusthanks.org",
-            "virustotal-uploader.en.softonic.com",
-            "virscan.org",
-            "pandasecurity.com",
-            "pandasoftware.com",
-            "arcabit.com",
-            "arcabit.pl",
-            "freedrweb.com",
-            "drweb.com",
-            "drweb-online.com",
-            "eset.com",
-            "eset.es",
-            "eset.eu",
-            "eset.co.uk",
-            "eset.com.tr",
-            "avp.com",
-            "kaspersky.com",
-            "kaspersky.com.mx",
-            "kaspersky.com.tr",
-            "kaspersky-labs.com",
-            "my-etrust.com",
-            "bitdefender.com",
-            "bitdefender.es",
-            "bitdefender.com.tr",
-            "pctools.com",
-            "symantec.com",
-            "symnec.com",
-            "symantecstore.com",
-            "symantecliveupdate.com",
-            "sarc.com",
-            "mcafee.com",
-            "networkassociates.com",
-            "avira.com",
-            "antivir.de",
-            "antivir.net",
-            "antivir-pe.com",
-            "free-av.com",
-            "freeav.netgate.net",
-            "trendmicro.com",
-            "trendsecure.com",
-            "grisoft.com",
-            "grisoft.cz",
-            "clamav.net",
-            "cert.org",
-            "ca.com",
-            "sophos.com",
-            "viruslist.com",
-            "f-secure.com",
-            "f-prot.com",
-            "virustotal.com",
-            "jotti.org",
-            "malwarebytes.com",
-            "norton.com",
-        };
-        static readonly HashSet<string> TamEslesen = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "update.microsoft.com",
-            "windowsupdate.microsoft.com",
-            "www.microsoft.com",
-            "microsoft.com",
-            "89.202.157.226",
-            "93.184.71.27",
-            "188.240.47.45",
-            "89.202.157.135",
-            "89.202.157.136",
-            "89.202.157.137",
-            "89.202.157.138",
-            "89.202.157.139",
-        };
-
-        // Virüs antivirüslerin ana, indirme ve destek adreslerini kapatır. Reklam engelleme listeleri ise "metrics", "stats" gibi ölçüm adreslerini kapatır; onlara dokunulmaz.
-        static readonly HashSet<string> AnaAdres = new HashSet<string>
-        {
-            "www",
-            "update",
-            "updates",
-            "updae",
-            "download",
-            "downloads",
-            "liveupdate",
-            "dl1",
-            "dl2",
-            "dl3",
-            "dlpro",
-            "dispatch",
-            "rads",
-            "mast",
-            "support",
-            "forum",
-            "free",
-            "guru",
-            "us",
-            "la",
-            "es",
-            "latam",
-            "usa",
-            "home",
-            "customer",
-            "security",
-            "securityresponse",
-            "service1",
-            "shop",
-            "store",
-            "ftp",
-            "backup",
-            "akamai",
-            "housecall",
-            "scanner",
-            "virusscan",
-            "vscan",
-            "w32",
-        };
+        static readonly string[] Guvenlik = ImzaListesi.Al("hosts-alan");
+        static readonly HashSet<string> TamEslesen = ImzaListesi.Kume("hosts-tam");
+        static readonly HashSet<string> AnaAdres = ImzaListesi.Kume("hosts-on");
 
         public static bool VirusunHostsSatiri(string satir)
         {

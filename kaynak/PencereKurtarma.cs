@@ -394,7 +394,12 @@ namespace MusallatSilici
             {
                 GeriAl(x);
             };
-            var dugme = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+            var dugme = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                VerticalAlignment = VerticalAlignment.Top,
+                Margin = new Thickness(16, 0, 0, 0),
+            };
             DockPanel.SetDock(dugme, Dock.Right);
             var dosyalar = new StackPanel { Margin = new Thickness(0, 12, 0, 0), Visibility = Visibility.Collapsed };
             if (x.Dosyalar.Count > 0)
