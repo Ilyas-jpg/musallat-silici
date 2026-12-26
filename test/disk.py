@@ -66,8 +66,10 @@ def diskpart(*satir):
     p = K + "\\diskpart.txt"
     open(p, "w", encoding="ascii").write("\n".join(satir))
     r = subprocess.run(["diskpart", "/s", p], capture_output=True, stdin=subprocess.DEVNULL, timeout=180)
-    if r.returncode:
-        raise RuntimeError("diskpart: " + " ; ".join(satir) + "\n" + r.stdout.decode("cp857", "replace")[-600:])
+    cikti = r.stdout.decode("cp857", "replace").strip()
+    # Server 2022'de diskpart "successfully detached" yazdıktan sonra da hata koduyla kapanabiliyor; son iletisi esas alınır.
+    if r.returncode and not re.search("success|başarı", cikti[cikti.rfind("\n") + 1 :]):
+        raise RuntimeError(f"diskpart ({r.returncode}): " + " ; ".join(satir) + "\n" + cikti[-600:])
 
 
 def bos_harf():
