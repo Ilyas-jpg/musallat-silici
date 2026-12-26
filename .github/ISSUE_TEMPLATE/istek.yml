@@ -1,0 +1,21 @@
+name: Öneri ya da yeni istek
+description: Eklenmesini, değişmesini ya da düzeltilmesini istediğiniz bir şey
+labels: [istek]
+body:
+  - type: textarea
+    id: istek
+    attributes:
+      label: Ne olsun istersiniz?
+      description: Kendi cümlelerinizle yazmanız yeterli.
+    validations: { required: true }
+  - type: textarea
+    id: neden
+    attributes:
+      label: Hangi durumda işinize yarar?
+      description: Yaşadığınız bir örnek varsa anlatın; doğru çözümü bulmayı kolaylaştırır.
+  - type: checkboxes
+    id: katki
+    attributes:
+      label: Katkı
+      options:
+        - label: Bunu kendim yazıp göndermek isterim

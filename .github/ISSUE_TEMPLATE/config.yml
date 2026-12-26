@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sık sorulanlar
+    url: https://ilyas-jpg.github.io/musallat-silici/sik-sorulanlar.html
+    about: Windows uyarısı, açılmama, SSD ve biçimlenmiş bellek soruları burada yanıtlanıyor.
+  - name: Güvenlik açığı bildir
+    url: https://github.com/Ilyas-jpg/musallat-silici/security/advisories/new
+    about: Açıkları herkese açık kayıtla değil buradan bildirin.

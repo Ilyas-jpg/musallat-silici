@@ -1,0 +1,37 @@
+name: Hata bildir
+description: Program beklediğiniz gibi çalışmadı
+labels: [hata]
+body:
+  - type: markdown
+    attributes:
+      value: Virüs dosyası eklemeyin. Ekran görüntüsü paylaşırken kişisel dosya adlarını kapatabilirsiniz.
+  - type: textarea
+    id: olay
+    attributes:
+      label: Ne oldu?
+      description: Hangi sayfada, hangi düğmeye bastıktan sonra? Ekranda ne yazdı?
+    validations: { required: true }
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Ne olmasını bekliyordunuz?
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes:
+      label: Windows sürümü
+      placeholder: Windows 11 Home 24H2
+    validations: { required: true }
+  - type: input
+    id: surum
+    attributes:
+      label: Program sürümü
+      description: Sol alt köşede yazar.
+      placeholder: "1.1"
+    validations: { required: true }
+  - type: textarea
+    id: kayit
+    attributes:
+      label: Hata kaydı
+      description: "%TEMP% klasöründe \"Musallat Silici hata kaydı.txt\" varsa içeriğini yapıştırın."
+      render: text

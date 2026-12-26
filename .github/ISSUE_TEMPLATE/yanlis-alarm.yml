@@ -1,0 +1,29 @@
+name: Yanlış alarm
+description: Program masum bir dosyayı virüs saydı ya da antivirüs programı virüs saydı
+labels: [yanlış alarm]
+body:
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Hangisi?
+      options:
+        - Musallat Silici masum bir dosyayı işaretledi
+        - Antivirüs Musallat Silici'yi virüs saydı
+    validations: { required: true }
+  - type: input
+    id: dosya
+    attributes:
+      label: Dosya ya da antivirüs adı
+      placeholder: "Oyunlar\\Yarış\\Yarış.exe  ·  ya da antivirüsün verdiği ad"
+    validations: { required: true }
+  - type: textarea
+    id: kanit
+    attributes:
+      label: Listede altında ne yazıyordu?
+      description: Bulgu listesindeki açıklama satırı ya da antivirüs iletisi.
+    validations: { required: true }
+  - type: input
+    id: ozet
+    attributes:
+      label: SHA-256 özeti (biliyorsanız)
+      description: "PowerShell: Get-FileHash \"dosya yolu\""
