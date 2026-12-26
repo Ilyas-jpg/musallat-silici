@@ -25,6 +25,7 @@ SAHTE, KAYIT = K + "\\PC", "Software\\MusallatDeneme8"
 ORTAM = {**os.environ, "__COMPAT_LAYER": "RunAsInvoker"}
 k32 = ctypes.windll.kernel32
 k32.GetFileAttributesW.restype = ctypes.c_uint32
+k32.CreateFileW.restype = ctypes.c_void_p
 GIZLI_SISTEM = 6
 COK = 16000  # çekilme denemesindeki gizli belge sayısı
 rastgele = random.Random(3)
@@ -91,6 +92,14 @@ def aniden_cek(yol):
     k32.CloseHandle(h)
     if kod:
         raise RuntimeError(f"sanal disk ayrılamadı: {kod}")
+
+
+def diske_yaz(harf):
+    """Windows'un bellekte beklettiği değişiklikleri diske indirir. Gerçek flaşta zaten bekletmez."""
+    yazma, paylasim, var_olan = 0x40000000, 3, 3
+    h = k32.CreateFileW(rf"\\.\{harf}:", yazma, paylasim, None, var_olan, 0, None)
+    k32.FlushFileBuffers(ctypes.c_void_p(h))
+    k32.CloseHandle(ctypes.c_void_p(h))
 
 
 class Disk:
@@ -296,21 +305,29 @@ def kaynaga_giden_baglanti(d):
     os.rmdir(K + "\\bag")
 
 
+def acilan_belge():
+    """Süren temizliğin günlüğünde görünür yapılmış belge sayısı."""
+    n = 0
+    for x, _, fs in os.walk(SAHTE + "\\_karantina\\Oturumlar"):
+        if "gunluk.tsv" in fs:
+            n += open(x + "\\gunluk.tsv", "rb").read().count(b"\\belge ")
+    return n
+
+
 def temizlik_surerken_cek(d):
-    """Binlerce gizli belge açılırken bellek çekilir; yeniden takılınca iş tamamlanır."""
+    """Binlerce gizli belgenin bir bölümü açılmışken bellek çekilir; yeniden takılınca iş tamamlanır."""
     d.bicimle("fat32")
     gizle(d, COK)
     cikti = open(K + "\\cekme.txt", "wb")
     p = subprocess.Popen(
         [KOMUT, "temizle", d.h + ":\\", "--flas", "--deneme", SAHTE, KAYIT], stdout=cikti, stderr=cikti, stdin=subprocess.DEVNULL, env=ORTAM
     )
-    gunluk = SAHTE + "\\_karantina\\Oturumlar"
-    son = time.time() + 30
-    while p.poll() is None and time.time() < son:
-        if any(os.path.getsize(f"{x}\\{f}") > 30000 for x, _, fs in os.walk(gunluk) for f in fs if f == "gunluk.tsv"):
-            break
-        time.sleep(0.02)
+    # Önce virüs kopyaları kaldırılır, belgeler sonra açılır; çekmek için belgelerin sırası beklenir.
+    son = time.time() + 60
+    while p.poll() is None and time.time() < son and acilan_belge() < COK // 8:
+        time.sleep(0.01)
     harf = d.h
+    diske_yaz(harf)
     aniden_cek(d.yol)
     p.wait(60)
     cikti.close()
@@ -318,9 +335,9 @@ def temizlik_surerken_cek(d):
     d.tak(harf)
     belge, gizli, _ = durum(d)
     bek(
-        f"çekilince durdu ve söyledi: {COK} belgeden {gizli} tanesi henüz açılmamıştı",
-        belge == COK and gizli > 0 and "çıkarıldı" in ilk,
-        ilk,
+        f"yarı yolda çekilince durdu ve söyledi: {COK} belgeden {COK - gizli} tanesi açılmıştı",
+        belge == COK and 0 < gizli < COK and "çıkarıldı" in ilk,
+        f"{belge} belge, {gizli} gizli\n{ilk}",
     )
     _, c = musallat("temizle", d.h + ":\\", "--flas")
     bek("yeniden takılınca tamamlandı", durum(d) == (COK, 0, 0), f"{durum(d)}\n{c}")
