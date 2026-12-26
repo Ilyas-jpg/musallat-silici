@@ -8,5 +8,5 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyDescription("MusaLLaT ve benzeri flaş bellek virüslerini temizler, gizlenen ve silinen dosyaları geri getirir")]
 [assembly: AssemblyCompany("İlyas Saltay")]
 [assembly: AssemblyCopyright("© 2026 İlyas Saltay. GPL-3.0-or-later lisanslı özgür yazılım")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]

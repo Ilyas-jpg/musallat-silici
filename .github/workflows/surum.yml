@@ -62,6 +62,8 @@ jobs:
 
           Bu, Claude ile yapılmış basit ve ücretsiz bir programdır. Önceliğiniz profesyonel bir antivirüs programı ve gerektiğinde yetkin bir siber güvenlik uzmanı olmalı.
 
+          Program veri kaybına karşı sınandı, yine de kullanımından doğan sorumluluk tamamen kullanıcıya aittir.
+
           Programın dijital imzası yok. Windows ilk açılışta uyarırsa **Ek bilgi**, sonra **Yine de çalıştır** deyin. Ayrıntı: [Kullanım Kılavuzu](https://ilyas-jpg.github.io/musallat-silici/kullanim.html)
 
           ## Doğrulama
