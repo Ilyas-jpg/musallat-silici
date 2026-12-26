@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Penceresiz konsol sürümü: cikti\musallat-komut.exe. Sınamalar ve disk imajından kurtarma için.
+    32 bit hâli: dotnet build komut -c Release -p:PlatformTarget=x86
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>musallat-komut</AssemblyName>
+    <StartupObject>MusallatSilici.KomutGiris</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformTarget)' == 'x86'">
+    <AssemblyName>musallat-komut32</AssemblyName>
+    <IntermediateOutputPath>obj\x86\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\kaynak\Win32.cs;..\kaynak\Imza.cs;..\kaynak\Ortam.cs;..\kaynak\Tarayici.cs;..\kaynak\Temizleyici.cs" />
+    <Compile Include="..\kaynak\Denet.cs;..\kaynak\Kurtarma.cs;..\kaynak\Komut.cs;..\kaynak\Kimlik.cs" />
+  </ItemGroup>
+</Project>

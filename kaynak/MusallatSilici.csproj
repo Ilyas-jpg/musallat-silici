@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dağıtılan program: cikti\MusallatSilici.exe -->
+  <Import Project="Arayuz.props" />
+  <PropertyGroup>
+    <AssemblyName>MusallatSilici</AssemblyName>
+    <StartupObject>MusallatSilici.Program</StartupObject>
+  </PropertyGroup>
+</Project>

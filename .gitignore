@@ -1,0 +1,20 @@
+# derleme çıktıları
+cikti/
+bin/
+obj/
+*.user
+.vs/
+
+# python
+__pycache__/
+*.pyc
+
+# yerel yedek ve çalışma dosyaları
+.yedek*/
+.backups/
+belge/
+scratchpad/
+CLAUDE.md
+AGENTS.md
+.claude/
+.ruff_cache/

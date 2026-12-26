@@ -1,0 +1,26 @@
+<Project>
+  <!-- Pencereli projelerin ortak parçaları: arayüz tanımı, yazı tipi, simge ve Windows bildirimi. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>$(MSBuildThisFileDirectory)..\varlik\simge.ico</ApplicationIcon>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)..\varlik\uygulama.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" />
+    <EmbeddedResource
+      Include="$(MSBuildThisFileDirectory)Pencere.xaml"
+      LogicalName="Pencere.xaml"
+    />
+    <Resource
+      Include="$(MSBuildThisFileDirectory)..\varlik\texgyreheros-regular.otf"
+      Link="font\texgyreheros-regular.otf"
+    />
+    <Resource
+      Include="$(MSBuildThisFileDirectory)..\varlik\texgyreheros-bold.otf"
+      Link="font\texgyreheros-bold.otf"
+    />
+    <Resource Include="$(MSBuildThisFileDirectory)..\varlik\simge.ico" Link="simge.ico" />
+  </ItemGroup>
+</Project>

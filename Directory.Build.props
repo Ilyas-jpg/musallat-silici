@@ -1,0 +1,29 @@
+<Project>
+  <!--
+    Bütün projelerin ortak ayarları. Program tek dosyadır ve Windows 8 ile gelen .NET Framework 4.5'ten fazlasını istemez.
+    Microsoft'un 4.5 başvuru paketiyle derlendiği için 4.5'te olmayan bir işlev kullanılırsa derleme durur.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net45</TargetFramework>
+    <RootNamespace>MusallatSilici</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <OutputPath>$(MSBuildThisFileDirectory)cikti\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <NoWarn>$(NoWarn);0649;0169;0414</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference
+      Include="Microsoft.NETFramework.ReferenceAssemblies.net45"
+      Version="1.0.3"
+      PrivateAssets="all"
+    />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+</Project>
